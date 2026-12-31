@@ -5,7 +5,7 @@ import { WssService } from './wss.service';
 export class TicketService {
   constructor(private readonly wssService = WssService.instance) {}
 
-  public readonly tickets: Ticket[] = [
+  public tickets: Ticket[] = [
     { id: UuidAdapter.v4(), number: 1, createdAt: new Date(), done: false },
     { id: UuidAdapter.v4(), number: 2, createdAt: new Date(), done: false },
     { id: UuidAdapter.v4(), number: 3, createdAt: new Date(), done: false },
@@ -56,6 +56,7 @@ export class TicketService {
     this.workingOnTickets.unshift({ ...ticket });
 
     this.onTicketNumberChange();
+    this.onWorkingOnChanged();
 
     return { status: 'ok', ticket };
   }
@@ -79,5 +80,9 @@ export class TicketService {
       'on-ticket-count-change',
       this.pendingTickets.length,
     );
+  }
+
+  private onWorkingOnChanged() {
+    this.wssService.sendMessage('on-working-changed', this.lastWorkingOnTicket);
   }
 }

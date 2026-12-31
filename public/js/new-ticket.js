@@ -6,7 +6,6 @@ async function getLastTicket() {
     resp.json(),
   );
 
-  console.log(lastTicket);
   currentTicketLbl.innerText = lastTicket;
 }
 
