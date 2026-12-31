@@ -55,7 +55,7 @@ export class TicketService {
 
     this.workingOnTickets.unshift({ ...ticket });
 
-    // Todo: Notificar al WS
+    this.onTicketNumberChange();
 
     return { status: 'ok', ticket };
   }
